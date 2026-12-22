@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fragflow-ai"
+version = "0.1.0"
+description = "FRAGFLOW AI - автоматический монтаж игровых клипов"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "PyYAML>=6.0",
+  "numpy>=1.26",
+  "opencv-python>=4.9",
+  "soundfile>=0.12",
+  "rich>=13.7",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+audio = [
+  "librosa>=0.10.2",
+  "scipy>=1.12",
+]
+bot = [
+  "aiogram>=3.6",
+]
+miniapp = [
+  "aiogram>=3.6",
+  "aiohttp>=3.9",
+]
+api = [
+  "fastapi>=0.111",
+  "uvicorn>=0.30",
+  "SQLAlchemy>=2.0",
+  "alembic>=1.13",
+]
+dev = [
+  "pytest>=8.2",
+  "pytest-cov>=5.0",
+  "ruff>=0.5",
+]
+ml = [
+  "torch",
+  "onnxruntime",
+]
+
+[tool.setuptools.packages.find]
+include = ["fragflow*"]
+
+[tool.setuptools.package-data]
+"fragflow.miniapp" = ["static/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

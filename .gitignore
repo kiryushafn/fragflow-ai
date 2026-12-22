@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+.env
+
+# Tools
+.pytest_cache/
+.ruff_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Project runtime
+tmp/
+output/
+storage_data/
+*.log
+
+# Media artifacts (generated)
+/assets/test_media/
+/assets/previews/*.mp4
+
+# ML weights
+*.pt
+*.onnx
+*.ckpt
+
+# OS
+.DS_Store
+Thumbs.db

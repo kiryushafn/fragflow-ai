@@ -1,0 +1,17 @@
+name: generic
+description: Универсальный режим без специализированной модели.
+analysis:
+  analysis_fps: 12
+  max_analysis_width: 240
+  max_events: 6
+  weights:
+    motion: 0.30
+    center_motion: 0.18
+    optical_flow: 0.12
+    audio_rms: 0.15
+    audio_onset: 0.15
+    flash: 0.10
+event_confidence_threshold: 0.35
+notes:
+  - События action_peak/movement_peak являются эвристикой.
+  - kill/headshot не присваиваются без специализированного детектора.

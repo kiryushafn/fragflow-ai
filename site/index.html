@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FRAGFLOW AI — автоматический монтаж игровых клипов под музыку</title>
+  <meta name="description" content="FRAGFLOW AI — Telegram-бот и Mini App, которые собирают игровые клипы в короткий ролик под музыку: анализ движения, синхронизация с битами, MP4 H.264 + AAC. Локальный движок, без платных API.">
+  <meta name="theme-color" content="#070910">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FRAGFLOW AI — автоматический монтаж игровых клипов">
+  <meta property="og:description" content="Telegram-бот и Mini App: загрузите клипы и музыку — получите готовый ролик до 90 секунд. Локальный движок, без платных API.">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="FRAGFLOW AI — на главную">
+        <span class="brand-mark" aria-hidden="true">FF</span>
+        <span>FRAGFLOW AI<small>АВТОМОНТАЖ КЛИПОВ</small></span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Основная навигация">
+        <a href="#features">Возможности</a>
+        <a href="#miniapp">Mini App</a>
+        <a href="#how">Как это работает</a>
+        <a href="#honesty">Честно</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="https://t.me/fragflow_ai_bot" target="_blank" rel="noopener noreferrer">Открыть бота</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Открыть меню" aria-controls="primary-nav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================================================ HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Telegram-бот + Mini App &middot; локальный движок</p>
+          <h1>Игровые клипы — <span class="grad-text">в готовый ролик под музыку</span></h1>
+          <p class="lead">
+            FRAGFLOW AI сам находит динамичные моменты в ваших записях, подрезает их под биты трека и собирает
+            вертикальный или горизонтальный MP4. Всё — прямо в Telegram, без платных API и ручного таймлайна.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="https://t.me/fragflow_ai_bot" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-8-8-4L21 3z"/></svg>
+              Открыть @fragflow_ai_bot
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#how">Как это работает</a>
+          </div>
+
+          <p class="hero-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+            <span>Mini App открывается внутри Telegram, когда запущен сервер FRAGFLOW AI с публичным HTTPS-адресом. В боте без Mini App доступен тот же мастер по шагам.</span>
+          </p>
+
+          <ul class="chips" aria-label="Коротко о возможностях">
+            <li>до 90 секунд</li>
+            <li>16:9 · 9:16 · 1:1 · 4:5</li>
+            <li>H.264 + AAC</li>
+            <li>без платных API</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="glow" aria-hidden="true"></div>
+
+          <div class="phone" aria-hidden="true">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="phone-topbar">
+                <span>FRAGFLOW AI</span>
+                <span class="rec"><i></i>MP4</span>
+              </div>
+
+              <div class="stage">
+                <svg viewBox="0 0 300 520" preserveAspectRatio="xMidYMid slice" role="presentation">
+                  <defs>
+                    <linearGradient id="sky" x1="0" y1="0" x2="0.6" y2="1">
+                      <stop offset="0" stop-color="#101a3a"/>
+                      <stop offset="0.45" stop-color="#2b2166"/>
+                      <stop offset="1" stop-color="#0a1024"/>
+                    </linearGradient>
+                    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#6cd0ff" stop-opacity="0.95"/>
+                      <stop offset="1" stop-color="#7a5cff" stop-opacity="0.1"/>
+                    </linearGradient>
+                    <linearGradient id="beam2" x1="1" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#b28cff" stop-opacity="0.9"/>
+                      <stop offset="1" stop-color="#2ea6ff" stop-opacity="0.05"/>
+                    </linearGradient>
+                    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+                      <stop offset="0" stop-color="#ffe2a8"/>
+                      <stop offset="0.4" stop-color="#ff7d9c" stop-opacity="0.75"/>
+                      <stop offset="1" stop-color="#7a5cff" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#2ea6ff" stop-opacity="0.35"/>
+                      <stop offset="1" stop-color="#070910" stop-opacity="0.95"/>
+                    </linearGradient>
+                    <linearGradient id="shard" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#9ee6ff"/>
+                      <stop offset="1" stop-color="#7a5cff"/>
+                    </linearGradient>
+                    <filter id="blur1" x="-40%" y="-40%" width="180%" height="180%">
+                      <feGaussianBlur stdDeviation="14"/>
+                    </filter>
+                  </defs>
+
+                  <rect width="300" height="520" fill="url(#sky)"/>
+                  <circle cx="150" cy="190" r="130" fill="url(#sun)" opacity="0.9"/>
+                  <circle cx="150" cy="190" r="92" fill="none" stroke="#9fe4ff" stroke-opacity="0.38" stroke-width="1.5" stroke-dasharray="5 9"/>
+                  <circle cx="150" cy="190" r="58" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.5"/>
+                  <path d="M150 86v40M150 254v40M46 190h40M214 190h40" stroke="#ffffff" stroke-opacity="0.42" stroke-width="2" stroke-linecap="round"/>
+
+                  <path d="M-30 420 L110 150 L170 150 L20 470 Z" fill="url(#beam)" opacity="0.6" filter="url(#blur1)"/>
+                  <path d="M330 400 L200 130 L150 160 L270 470 Z" fill="url(#beam2)" opacity="0.55" filter="url(#blur1)"/>
+                  <path d="M170 96 L246 214 L150 300 L66 200 Z" fill="url(#shard)" opacity="0.2"/>
+                  <path d="M172 98 L244 214 L196 232 Z" fill="#bfeaff" opacity="0.85"/>
+                  <path d="M66 200 L150 300 L100 286 Z" fill="#8f7bff" opacity="0.8"/>
+
+                  <g fill="#ffffff">
+                    <circle cx="56" cy="120" r="2.2" opacity="0.8"/>
+                    <circle cx="238" cy="96" r="1.6" opacity="0.7"/>
+                    <circle cx="262" cy="310" r="2.4" opacity="0.65"/>
+                    <circle cx="42" cy="328" r="1.8" opacity="0.7"/>
+                    <circle cx="214" cy="58" r="1.4" opacity="0.8"/>
+                    <circle cx="92" cy="70" r="1.2" opacity="0.6"/>
+                  </g>
+
+                  <rect x="0" y="372" width="300" height="148" fill="url(#floor)"/>
+                  <g stroke="#7fd4ff" stroke-opacity="0.35" stroke-width="1">
+                    <path d="M0 400H300M0 436H300M0 482H300"/>
+                    <path d="M150 372L-80 520M150 372L20 520M150 372L100 520M150 372L200 520M150 372L280 520M150 372L380 520"/>
+                  </g>
+
+                  <g transform="translate(150 408)">
+                    <path d="M-58 46 L-40 0 L-18 -8 L0 6 L18 -8 L40 0 L58 46 L34 68 L18 46 L14 92 L-14 92 L-18 46 L-34 68 Z" fill="#070b16" stroke="#6cd0ff" stroke-opacity="0.55" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M-28 22 L-10 22 L-14 40 L-24 40 Z M28 22 L10 22 L14 40 L24 40 Z" fill="#6cd0ff" opacity="0.85"/>
+                    <path d="M-8 50 H8" stroke="#9a82ff" stroke-width="3" stroke-linecap="round"/>
+                  </g>
+                </svg>
+                <div class="stage-play"></div>
+                <span class="stage-badge">9:16 &middot; 30 fps</span>
+              </div>
+
+              <div class="phone-timeline">
+                <div class="tl-labels"><span>00:00</span><span>таймлайн по битам</span><span>00:37</span></div>
+                <div class="tl-track">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                  <b class="tl-cursor"></b>
+                </div>
+                <div class="tl-bars">
+                  <i style="height:34%"></i><i style="height:58%"></i><i style="height:42%"></i><i style="height:82%"></i><i style="height:54%"></i><i style="height:96%"></i><i style="height:64%"></i><i style="height:38%"></i><i style="height:74%"></i><i style="height:50%"></i><i style="height:92%"></i><i style="height:44%"></i><i style="height:68%"></i><i style="height:86%"></i><i style="height:36%"></i><i style="height:60%"></i><i style="height:98%"></i><i style="height:48%"></i><i style="height:72%"></i><i style="height:40%"></i><i style="height:84%"></i><i style="height:56%"></i><i style="height:30%"></i><i style="height:66%"></i><i style="height:90%"></i><i style="height:46%"></i><i style="height:76%"></i><i style="height:38%"></i><i style="height:62%"></i><i style="height:52%"></i><i style="height:88%"></i><i style="height:42%"></i><i style="height:70%"></i><i style="height:34%"></i><i style="height:80%"></i><i style="height:46%"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card float-card-1" aria-hidden="true">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span><strong>Монтаж готов</strong><small>H.264 + AAC &middot; 30 fps</small></span>
+          </div>
+          <div class="float-card float-card-2" aria-hidden="true">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v6"/><path d="M9 8v10"/><path d="M14 4v14"/><path d="M19 9v9"/></svg></span>
+            <span><strong>Синхрон с музыкой</strong><small>BPM, биты, доли, энергия</small></span>
+          </div>
+          <p class="visual-caption">Иллюстрация, а не скриншот готового ролика</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ STATS -->
+    <section class="stats" aria-label="Ключевые цифры">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat"><b>до 90 c</b><span>длительность готового ролика</span></div>
+          <div class="stat"><b>до 30</b><span>клипов в одном проекте</span></div>
+          <div class="stat"><b>4 формата</b><span>16:9, 9:16, 1:1 и 4:5</span></div>
+          <div class="stat"><b>9 игр</b><span>плюс вариант «Другая игра»</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ FEATURES -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">Что под капотом</p>
+          <h2>Не слайд-шоу, а полноценный пайплайн монтажа</h2>
+          <p>Каждый этап — настоящий локальный код: анализ кадров и звука, планирование таймлайна по битам и рендер через FFmpeg.</p>
+        </div>
+
+        <div class="pipeline">
+          <article class="card">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3>Анализ клипов</h3>
+            <p>Движение, оптический поток, центр внимания, вспышки и звук превращаются в оценку динамики и события <code>action_peak</code> / <code>movement_peak</code>.</p>
+          </article>
+          <article class="card">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3>Анализ музыки</h3>
+            <p>Темп (BPM), биты, downbeats, onset-события, энергия и секции трека — основа для ритма будущего ролика.</p>
+          </article>
+          <article class="card">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3>Таймлайн с beat-sync</h3>
+            <p>Планировщик выбирает лучшие моменты, подрезает их под биты и сохраняет план в JSON. С одинаковым seed и входом план повторяется.</p>
+          </article>
+          <article class="card">
+            <span class="step-num" aria-hidden="true">04</span>
+            <h3>Рендер MP4</h3>
+            <p>FFmpeg собирает сегменты, накладывает музыку и отдаёт готовый H.264 + AAC: 16:9, 9:16, 1:1 или 4:5, 30 fps.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ MINI APP -->
+    <section class="section" id="miniapp">
+      <div class="container miniapp-grid">
+        <div class="miniapp-copy">
+          <p class="section-tag">Telegram Mini App</p>
+          <h2>Весь мастер бота — в удобном экране внутри Telegram</h2>
+          <p style="margin:0;color:var(--muted);font-size:17.5px;">
+            Mini App и бот — два интерфейса одного движка. Они используют общее хранилище и одну очередь задач:
+            если монтаж уже идёт, приложение сразу покажет его прогресс.
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>
+              <span><strong>Мультивыбор клипов</strong> и drag &amp; drop: файлы уходят по очереди, у каждого — свой прогресс загрузки.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>
+              <span><strong>Необязательная музыка:</strong> MP3, WAV, OGG, M4A, FLAC, AAC или OPUS — можно заменить или убрать.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>
+              <span><strong>Прогресс по этапам</strong> — анализ клипов, анализ музыки, таймлайн, рендер — и кнопка отмены.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>
+              <span><strong>Встроенный плеер и скачивание MP4</strong>, отправка ролика в чат с ботом одной кнопкой.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>
+              <span><strong>Авторизация через Telegram:</strong> сервер проверяет подпись <code>initData</code> по HMAC-SHA256, токен бота остаётся на сервере.</span>
+            </li>
+          </ul>
+
+          <p class="miniapp-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+            <span>Для открытия из Telegram Mini App нужен публичный HTTPS-адрес (например, туннель на локальный порт). Без него работает обычный чат-бот.</span>
+          </p>
+        </div>
+
+        <div class="window" aria-hidden="true">
+          <div class="window-bar">
+            <i></i><i></i><i></i>
+            <span>Mini App &middot; FRAGFLOW AI</span>
+          </div>
+          <div class="window-body">
+            <div class="step-pills">
+              <span class="done">Параметры</span>
+              <span class="done">Клипы</span>
+              <span class="done">Музыка</span>
+              <span class="active">Монтаж</span>
+            </div>
+
+            <h4>Загрузка клипов</h4>
+
+            <div class="file-row">
+              <span class="file-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9z"/></svg>
+              </span>
+              <span class="file-meta">
+                <strong>clip_01.mp4</strong>
+                <small>6.0 c &middot; 1280&times;720</small>
+              </span>
+              <span class="file-state">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                загружен
+              </span>
+            </div>
+
+            <div class="file-row uploading">
+              <span class="file-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9z"/></svg>
+              </span>
+              <span class="file-meta">
+                <strong>clip_02.mp4</strong>
+                <small>6.0 c &middot; 1280&times;720</small>
+                <span class="progress"><i style="width:68%"></i></span>
+              </span>
+              <span class="file-state">68%</span>
+            </div>
+
+            <div class="file-row">
+              <span class="file-ico music">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+              </span>
+              <span class="file-meta">
+                <strong>test_track.wav</strong>
+                <small>музыка &middot; 20.0 c</small>
+              </span>
+              <span class="file-state">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                загружена
+              </span>
+            </div>
+
+            <div class="mini-result">
+              <span class="thumb">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span>
+                <strong>Ролик готов</strong>
+                <small>720&times;1280 &middot; 30 fps &middot; H.264 + AAC</small>
+              </span>
+              <span class="pill">Отправлен в чат</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ HOW -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">Как это работает</p>
+          <h2>От записи до готового ролика — четыре шага</h2>
+          <p>Откройте бота в Telegram и следуйте мастеру. Или запустите свой экземпляр FRAGFLOW AI — исходники и инструкции в репозитории проекта.</p>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <h3>Откройте бота</h3>
+            <p>Напишите <a href="https://t.me/fragflow_ai_bot" target="_blank" rel="noopener noreferrer" style="color:#9bd6ff;text-decoration:underline;text-underline-offset:3px;">@fragflow_ai_bot</a> и отправьте <code>/new</code>. Mini App открывается командой <code>/app</code> или кнопкой меню, если настроен HTTPS-адрес.</p>
+          </li>
+          <li>
+            <h3>Задайте параметры</h3>
+            <p>Игра, стиль, длительность (15, 30, 45, 60 или 90 секунд) и формат кадра: 16:9, 9:16, 1:1 или 4:5.</p>
+          </li>
+          <li>
+            <h3>Загрузите клипы и музыку</h3>
+            <p>До 30 видеофайлов (MP4, MOV, MKV, WebM, AVI, M4V) и трек в одном из аудиоформатов. Музыка необязательна — без неё тоже соберём.</p>
+          </li>
+          <li>
+            <h3>Запустите монтаж</h3>
+            <p>Движок проанализирует клипы, выровняет нарезку по битам и пришлёт готовый MP4 в чат. В Mini App ролик можно посмотреть и скачать сразу на устройство.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================ HONESTY -->
+    <section class="section" id="honesty">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">Без маркетинга</p>
+          <h2>Честно о возможностях</h2>
+          <p>FRAGFLOW AI — локальный инженерный проект. Ниже — что реально работает и чего пока нет, чтобы не было завышенных ожиданий.</p>
+        </div>
+
+        <div class="honesty-grid">
+          <article class="honesty-card yes">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>
+              Уже работает
+            </h3>
+            <ul>
+              <li><strong>Реальный пайплайн:</strong> анализ видео и музыки, планирование таймлайна, рендер валидного MP4 (H.264 + AAC) через FFmpeg.</li>
+              <li><strong>Два интерфейса:</strong> Telegram-бот на aiogram 3 (long polling) и Mini App на aiohttp с общей очередью задач и хранилищем.</li>
+              <li><strong>Воспроизводимость:</strong> одинаковые входные данные и seed дают одинаковый план монтажа (JSON таймлайна сохраняется отдельно).</li>
+              <li><strong>Локальность и бесплатность:</strong> открытые библиотеки, CPU-рендер, никаких платных AI API и внешних нейросетей.</li>
+              <li><strong>Проверено вживую:</strong> бот и Mini App прогнаны end-to-end с реальным FFmpeg; есть автотесты (unit + integration).</li>
+            </ul>
+          </article>
+
+          <article class="honesty-card no">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+              Чего пока нет
+            </h3>
+            <ul>
+              <li><strong>Распознавания kill/headshot нет.</strong> Детектор универсальный: события <code>action_peak</code> и <code>movement_peak</code> по движению, вспышкам и звуку.</li>
+              <li><strong>Стили Clean / Aggressive / Smooth</strong> пока только сохраняются в проекте и не меняют визуальный монтаж — пресеты запланированы на этап стилей и переходов.</li>
+              <li><strong>Speed Ramp и GPU-эффектов пока нет:</strong> это следующие этапы roadmap (кривые скорости, zoom, shake, glow и т.д.).</li>
+              <li><strong>Ролик может быть короче выбранной длительности</strong>, если клипов или найденных событий не хватает — приложение честно показывает предупреждение.</li>
+              <li><strong>Ограничения Bot API:</strong> стандартный Bot API принимает файлы до 20 МБ и отправляет до 50 МБ. Большие файлы требуют локального Bot API Server; историю задач Mini App после перезапуска сервера не хранит.</li>
+              <li><strong>Mini App требует запущенного сервера</strong> с публичным HTTPS-адресом; quick-туннель даёт временный адрес и не подходит для постоянного хостинга.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">Вопросы</p>
+          <h2>Коротко о частом</h2>
+        </div>
+
+        <div class="faq">
+          <details open>
+            <summary>FRAGFLOW AI бесплатный?</summary>
+            <div class="faq-body">
+              <p>Да. Платных API, подписок и внешних AI-сервисов нет: анализ и рендер идут локально на открытых библиотеках (FFmpeg, OpenCV, NumPy и др.). Если вы запускаете свой экземпляр, расходы — только на машину, где он работает, и на канал до Telegram.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Нужен ли мощный компьютер или видеокарта?</summary>
+            <div class="faq-body">
+              <p>Базовый рендер работает на CPU. Ускорение через NVENC предусмотрено в движке и проверялось на машине разработки, но для обычной работы видеокарта не обязательна. Тяжёлых нейросетей в проекте нет.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Чем бот отличается от Mini App?</summary>
+            <div class="faq-body">
+              <p>По возможностям монтажа — ничем: оба интерфейса вызывают один и тот же пайплайн и используют общую очередь. Бот удобен для быстрых сценариев в чате, Mini App — для списков файлов с прогрессом загрузки, встроенного просмотра и скачивания готового MP4 на устройство.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Можно ли использовать свой музыкальный трек?</summary>
+            <div class="faq-body">
+              <p>Да, музыка необязательна, но если она есть — движок извлекает BPM, биты, доли и энергию и подстраивает нарезку клипов под ритм. Поддерживаются MP3, WAV, OGG, M4A, FLAC, AAC и OPUS.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Почему ролик получился короче, чем я выбрал?</summary>
+            <div class="faq-body">
+              <p>Планировщик не растягивает клипы и не выдумывает кадры: если суммарной длины клипов или найденных динамичных моментов не хватает, ролик будет короче выбранной длительности. В таком случае бот и Mini App показывают предупреждение с фактической длительностью.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Это официальный продукт Telegram?</summary>
+            <div class="faq-body">
+              <p>Нет. FRAGFLOW AI — независимый проект, не связанный с Telegram. Он использует Bot API и технологию Telegram Mini Apps, а бот доступен по адресу <a href="https://t.me/fragflow_ai_bot" target="_blank" rel="noopener noreferrer" style="color:#9bd6ff;text-decoration:underline;text-underline-offset:3px;">@fragflow_ai_bot</a>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ CTA -->
+    <section class="section" aria-label="Начать">
+      <div class="container">
+        <div class="cta-final">
+          <h2>Загрузите клипы — остальное сделает движок</h2>
+          <p>Откройте бота в Telegram, выберите параметры и запустите первый автоматический монтаж.</p>
+          <a class="btn btn-primary btn-lg" href="https://t.me/fragflow_ai_bot" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-8-8-4L21 3z"/></svg>
+            Открыть @fragflow_ai_bot
+          </a>
+          <small>Mini App внутри бота — команда /app или кнопка меню</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top" aria-label="FRAGFLOW AI — наверх">
+        <span class="brand-mark" aria-hidden="true">FF</span>
+        <span>FRAGFLOW AI</span>
+      </a>
+      <div class="footer-links">
+        <a href="https://t.me/fragflow_ai_bot" target="_blank" rel="noopener noreferrer">Бот в Telegram</a>
+        <a href="https://github.com/kiryushafn/fragflow-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#features">Возможности</a>
+        <a href="#miniapp">Mini App</a>
+        <a href="#honesty">Ограничения</a>
+        <a href="#faq">Вопросы</a>
+      </div>
+      <p class="footer-note">
+        FRAGFLOW AI — независимый локальный проект, не связанный с Telegram. Страница статична: без аналитики, трекеров и внешних шрифтов.
+        Иллюстрации на странице нарисованы кодом и не являются скриншотами готовых роликов.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
